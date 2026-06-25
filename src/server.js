@@ -45,6 +45,7 @@ const commandRoutes = require('./routes/command');
 const errorRoutes = require('./routes/error');
 const matrixRoutes = require('./routes/matrix');
 const externalRoutes = require('./routes/external');
+const searchRoutes = require('./routes/search');
 
 // Mount under /zakoota-api/*
 app.use(`${API_PREFIX}/auth`, authLimiter, authRoutes);
@@ -55,6 +56,7 @@ app.use(`${API_PREFIX}/commands`, commandRoutes);
 app.use(`${API_PREFIX}/errors`, errorRoutes);
 app.use(`${API_PREFIX}/matrix`, apiLimiter, matrixRoutes);
 app.use(`${API_PREFIX}/external`, apiLimiter, externalRoutes);
+app.use(`${API_PREFIX}/search`, apiLimiter, searchRoutes);
 
 // Health
 app.get(`${API_PREFIX}/health`, (req, res) => {
